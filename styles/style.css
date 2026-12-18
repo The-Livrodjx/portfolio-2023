@@ -190,6 +190,31 @@ kbd {
   color: var(--fg);
 }
 
+/* ───────── scrollbars: slim floating pill, shown while the pointer is over the pane ───────── */
+
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track { background: transparent; margin: 10px; }
+::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-button { display: none; }
+
+::-webkit-scrollbar-thumb {
+  min-height: 36px;
+  border: 4px solid transparent;
+  border-radius: 999px;
+  background: rgb(var(--line) / 0.55) content-box;
+}
+
+::-webkit-scrollbar-thumb:hover,
+::-webkit-scrollbar-thumb:active { background: var(--accent) content-box; border-width: 3px; }
+
+.win:not(:hover, :focus-within) ::-webkit-scrollbar-thumb,
+.rofi:not(:hover) ::-webkit-scrollbar-thumb { background-color: transparent; }
+
+/* Firefox has no scrollbar pseudo-elements: fall back to its thin themed bar */
+@supports not selector(::-webkit-scrollbar) {
+  * { scrollbar-width: thin; scrollbar-color: rgb(var(--line) / 0.55) transparent; }
+}
+
 /* ───────── wallpaper ───────── */
 
 .wallpaper {
@@ -744,7 +769,7 @@ html:not(.js) .launch, html:not(.js) .themes { display: none; }
 
 .rofi-search input::placeholder { color: var(--dim); }
 
-#rofi-list { flex: 1; min-height: 0; padding: 8px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgb(var(--line) / 0.6) transparent; }
+#rofi-list { flex: 1; min-height: 0; padding: 8px; overflow-y: auto; }
 
 #rofi-list li {
   display: grid;
@@ -868,7 +893,7 @@ html:not(.js) .launch, html:not(.js) .themes { display: none; }
 
   html.js .win { grid-area: var(--area, auto); }
   html.js .win.is-focused { translate: 0 -2px; }
-  html.js .win-body { overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgb(var(--line) / 0.6) transparent; }
+  html.js .win-body { overflow-y: auto; }
 
   html.js .ws-home {
     grid-template: 'term term' minmax(0, 1.5fr) 'stats about' minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr);
@@ -927,7 +952,7 @@ html:not(.js) .launch, html:not(.js) .themes { display: none; }
 
   html.js .fm-list button[aria-selected='true'] small { color: var(--ink); }
 
-  html.js .fm-preview { padding: 8px 28px 24px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgb(var(--line) / 0.6) transparent; }
+  html.js .fm-preview { padding: 8px 28px 24px; overflow-y: auto; }
   html.js .job:not(.is-selected) { display: none; }
   html.js .job { margin: 0; padding: 0; border: 0; }
   html.js .job.is-selected { animation: fade 0.3s var(--ease) both; }
@@ -935,7 +960,7 @@ html:not(.js) .launch, html:not(.js) .themes { display: none; }
 
   /* tmux */
   html.js .tmux { overflow: hidden; }
-  html.js .tmux-panes { overflow-y: auto; scrollbar-width: thin; scrollbar-color: rgb(var(--line) / 0.6) transparent; }
+  html.js .tmux-panes { overflow-y: auto; }
   html.js .man:not(.is-selected) { display: none; }
   html.js .man.is-selected { animation: fade 0.3s var(--ease) both; }
 
