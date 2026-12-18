@@ -1,419 +1,629 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en" data-theme="gruvbox">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta property="og:site_name" content="Portfólio Lucas Alexandre">
-  <meta property="og:title" content="Portfólio Lucas Alexandre">
-  <meta property="og:description" content="Portfólio Lucas Alexandre updated for 2023">
-  <meta property="og:image" content="./me.jpg">
+  <title>Lucas Alexandre — Senior Full Stack Developer</title>
+  <meta name="description"
+    content="Lucas Alexandre is a Senior Full Stack Developer in São Paulo with 7+ years across Python, Node.js, React and TypeScript, focused on code review and engineering quality." />
+  <meta name="theme-color" content="#1d2021" />
+  <meta property="og:site_name" content="Lucas Alexandre" />
+  <meta property="og:title" content="Lucas Alexandre — Senior Full Stack Developer" />
+  <meta property="og:description"
+    content="7+ years building, reviewing and maintaining web applications. Python, Node.js, React, TypeScript, AWS, Azure, RAG pipelines." />
   <meta property="og:type" content="website" />
-  <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:width" content="300">
-  <meta property="og:image:height" content="300">
-  <meta property="og:url" content="https://lucas-alexandre.netlify.app">
-  <meta name="description" content="Hi there, my name is Lucas and I am a Fullstack Developer from Brazil." />
-  <link rel="shortcut icon" href="./favicon.png" type="image/x-icon">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.5.0/css/font-awesome.min.css" />
-  <title>Lucas Alexandre - Desenvolvedor Fullstack</title>
+  <meta property="og:url" content="https://lucas-alexandre.netlify.app" />
+  <meta property="og:image" content="https://lucas-alexandre.netlify.app/me.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="640" />
+  <meta property="og:image:height" content="640" />
+  <link rel="canonical" href="https://lucas-alexandre.netlify.app" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      var t = localStorage.getItem('theme');
+      if (['gruvbox', 'catppuccin', 'tokyonight', 'rosepine'].indexOf(t) > -1) document.documentElement.dataset.theme = t;
+    } catch (e) { }
+  </script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Lucas Alexandre de Oliveira Braga",
+      "jobTitle": "Senior Full Stack Developer",
+      "url": "https://lucas-alexandre.netlify.app",
+      "image": "https://lucas-alexandre.netlify.app/me.jpg",
+      "email": "mailto:lucasoliverbr@gmail.com",
+      "address": { "@type": "PostalAddress", "addressLocality": "São Paulo", "addressCountry": "BR" },
+      "sameAs": [
+        "https://www.linkedin.com/in/lucas-alexandre-0a4162181/",
+        "https://github.com/The-Livrodjx"
+      ]
+    }
+  </script>
 </head>
 
 <body>
-  <canvas id="bg"></canvas>
+  <div class="wallpaper" aria-hidden="true"><svg id="scene"></svg></div>
 
-  <header>
-    <nav class="navbar">
-
-      <div class="content">
-        <h1>Lucas Alexandre</h1>
-
-        <ul class="menuList">
-          <div class="icon cancel-btn">
-            <img src="./icons/close.png" loading="lazy" />
-          </div>
-
-          <li><a onclick="handleScrollTo(event, 'home')" class="scrollTo navLink"> Home </a></li>
-          <li><a onclick="handleScrollTo(event, 'about')" class="scrollTo navLink"> About </a></li>
-          <li><a onclick="handleScrollTo(event, 'projects')" class="scrollTo navLink"> Projects </a></li>
-          <li><a onclick="handleScrollTo(event, 'contact')" class="scrollTo navLink"> Contact </a></li>
-
-        </ul>
-
-        <div class="icon menu-btn">
-          <img src="./icons/menu.png" loading="lazy" />
-        </div>
+  <header class="bar">
+    <div class="island island-left">
+      <button class="launch" id="launch" type="button" aria-label="Open launcher" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path d="M12 2.5 3 21.5c3-1.9 5.6-2.9 9-2.9s6 1 9 2.9L12 2.5Zm0 8.3 3.6 7.4c-1.200-.4-2.300-.6-3.600-.6s-2.400.2-3.600.6L12 10.800Z" fill="currentColor" fill-rule="evenodd" />
+        </svg>
+      </button>
+      <nav class="bar-ws" aria-label="Workspaces">
+        <a href="#home" data-ws="home"><b>1</b><span>home</span></a>
+        <a href="#experience" data-ws="experience"><b>2</b><span>experience</span></a>
+        <a href="#projects" data-ws="projects"><b>3</b><span>projects</span></a>
+        <a href="#skills" data-ws="skills"><b>4</b><span>skills</span></a>
+        <a href="#contact" data-ws="contact"><b>5</b><span>contact</span></a>
+      </nav>
+    </div>
+    <p class="island bar-clock" title="Local time in São Paulo"><time id="clock">--:--</time><time id="clock-date"></time></p>
+    <div class="island island-right">
+      <div class="themes" role="group" aria-label="Theme">
+        <button type="button" data-theme-set="gruvbox" aria-label="Gruvbox theme" title="Gruvbox"></button>
+        <button type="button" data-theme-set="catppuccin" aria-label="Catppuccin theme" title="Catppuccin"></button>
+        <button type="button" data-theme-set="tokyonight" aria-label="Tokyo Night theme" title="Tokyo Night"></button>
+        <button type="button" data-theme-set="rosepine" aria-label="Rosé Pine theme" title="Rosé Pine"></button>
       </div>
-    </nav>
+      <a class="mod-link" href="/resume-lucas-alexandre.pdf" download><span>resume.pdf</span></a>
+    </div>
   </header>
-  <main>
-    <div class="home" id="home">
-      <div class="home-caption">
-        <h1>WELCOME !</h1>
-        <p>Hi there, my name is Lucas and I am a Fullstack Developer from Brazil. Lately my focus is helping people to
-          improve their business by doing jobs such as systems, landing pages or APIs. I have a degree in systems
-          analysis and development and I have professional experience since the beginning of 2020.</p>
-        <button onclick="handleScrollTo(event, 'about')">Know More</button>
+
+  <main class="desktop">
+
+    <div class="wall">
+      <div class="disc">
+        <!-- <span class="disc-stripes" aria-hidden="true"></span> -->
+        <img src="/me.jpg" width="640" height="640" alt="Portrait of Lucas Alexandre" />
       </div>
-      <div></div>
-    </div>
-
-    <div class="about" id="about">
-      <img src="./me.jpg" alt="">
-      <h1>
-        <a href="" class="typewrite" data-period="1000"
-          data-type='[ "I am Lucas.", "I am Livrodjx.", "I work as a Fullstack Developer"]'>
-          <span class="wrap"></span>
-        </a>
-      </h1>
-
-      <p>Yeah...I dont know how to describe my journey, so lets get started literally from the beginning...I started in
-        the wonderful world of programming in 2018, using Python. Through that language I discovered that my vocation is
-        to write code that common people dont know what the hells is going on, they just know that the job looks
-        amazing when it is done.</p>
-    </div>
-
-
-    <div class="soft-skills">
-      <div id="particles-js"></div>
-
-      <div class="tools">
-        <div class="tool-card">
-          <img src="./icons/html.png" loading="lazy" alt="" />
-
-          <h2>HTML 5</h2>
-          <p>
-            HTML stands for HyperText Markup Language. It is a standard markup language for web page creation. It allows
-            the creation and structure of sections, paragraphs, and links using HTML elements (the building blocks of a
-            web page) such as tags and attributes. </p>
-        </div>
-
-        <div class="tool-card">
-          <img src="./icons/css.png" loading="lazy" alt="" />
-
-          <h2>CSS 3</h2>
-          <p>
-            Cascading Style Sheets Level 3 (CSS3) is the iteration of the CSS standard used in the structuring, styling
-            and formatting of Web pages. Several new features have been added to CSS3 and it is supported by all modern
-            web browsers. </p>
-        </div>
-
-        <div class="tool-card">
-          <img src="./icons/js.png" loading="lazy" alt="" />
-
-          <h2>JavaScript</h2>
-          <p>
-            JavaScript is a lightweight programming language that web developers commonly use to create more dynamic
-            interactions when developing web pages, applications, servers, and or even games. </p>
-        </div>
-
-
-        <div class="tool-card">
-          <img src="./icons/angular.png" loading="lazy" alt="" />
-
-          <h2 style="margin-top: -35px">Angular</h2>
-          <p>
-            Angular is a development platform, built on TypeScript. As a platform, Angular includes: A component-based
-            framework for building scalable web applications,A collection of well-integrated libraries that cover a wide
-            variety of features, including routing, forms management, client-server communication, and more </p>
-        </div>
-        <div class="tool-card">
-          <img src="./icons/react.png" loading="lazy" alt="" />
-
-          <h2 style="margin-top: -35px">React</h2>
-          <p>
-            React is used for building interactive user interfaces and web applications quickly and efficiently with
-            significantly less code than you would with vanilla JavaScript. In React, you develop your applications by
-            creating reusable components that you can think of as independent Lego blocks. </p>
-        </div>
-
-        <div class="tool-card">
-          <img src="./icons/sass.png" loading="lazy" alt="" />
-
-          <h2>Sass</h2>
-          <p>
-            Syntactically Awesome Stylesheets is a CSS pre-processor that lets you use variables, mathematical
-            operations, mixins, loops, functions, imports, and other interesting functionalities that make writing CSS
-            much more powerful. </p>
-        </div>
-
-        <div class="tool-card">
-          <img src="./icons/node.png" alt="" loading="lazy" style="margin-top: 100px" />
-
-          <h2>Nodejs</h2>
-          <p>
-            Node is an open source, cross-platform runtime environment for executing JavaScript code. Node is used
-            extensively for server-side programming, making it possible for developers to use JavaScript
-            for client-side and server-side code without needing to learn an additional language. </p>
-        </div>
-
-        <div class="tool-card">
-          <img src="./icons/nestjs.png" loading="lazy" alt="" />
-
-          <h2>Nestjs</h2>
-          <p>
-            NestJS is a framework for web applications. It uses modern JavaScript, is built with TypeScript and combines
-            elements for building efficient, reliable and scalable server-side applications. </p>
-        </div>
-        <div class="tool-card">
-          <img src="./icons/next.png" loading="lazy" alt="" />
-
-          <h2>Nextjs</h2>
-          <p>
-            Next.js is a flexible React framework that gives you building blocks to create fast web applications. </p>
-        </div>
-
-        <div class="tool-card">
-          <img src="./icons/mysql.png" loading="lazy" alt="" />
-
-          <h2>MySQL</h2>
-          <p>
-            MySQL is a database management system.
-            It may be anything from a simple shopping list to a picture gallery or the vast amounts of information in a
-            corporate network. To add, access, and process data stored in a computer database, you need a database
-            management system such as MySQL Server. </p>
-        </div>
-        <div class="tool-card">
-          <img src="./icons/oracle.png" loading="lazy" alt="" />
-
-          <h2>OracleDB</h2>
-          <p>
-            An Oracle database is a collection of data treated as a unit. The purpose of a database is to store and
-            retrieve related information. A database server is the key to solving the problems of information
-            management. In general, a server reliably manages a large amount of data in a multiuser environment so that
-            many users can concurrently access the same data. </p>
-        </div>
-        <div class="tool-card">
-          <img src="./icons/mongo.png" loading="lazy" alt="" style="margin-top: 50px" />
-
-          <h2 style="margin-top: 50px">MongoDB</h2>
-          <p>
-            MongoDB is an open source NoSQL database management program. NoSQL is used as an alternative to traditional
-            relational databases. NoSQL databases are quite useful for working with large sets of distributed data.
-            MongoDB is a tool that can manage document-oriented information, store or retrieve information. </p>
-        </div>
+      <div class="wall-caption">
+        <h1>Lucas Alexandre</h1>
+        <p class="wall-role">Senior Full Stack Developer</p>
+        <p class="wall-sub">Code Review &amp; Engineering Quality · São Paulo, Brazil</p>
       </div>
     </div>
 
-    <div class="projects" id="projects">
-      <h1>Projects that I have made</h1>
-      <ul class="box-area">
-        <li></li>
-        <li></li>
-        <li></li>
-        <li></li>
-        <li></li>
-        <li></li>
-      </ul>
+    <!-- ───────────── 1 · home ───────────── -->
+    <section class="ws ws-home" id="home" aria-label="Home">
 
-      <div class="project">
-        <div>
-          <img src="./wtg.png" loading="lazy" />
-        </div>
-        <div class="project-description">
-          <h2>Way To Go</h2>
-          <p>Way To Go, a vehicle rental platform, develops in this project a
-            customer journey page, where user enters his data such as cpf, zip code, telephone, etc. This data is
-            checked in services such as Serasa, Data Trust and to verify the
-            authenticity. It is also checked for this
-            process if there is proof of life that compares the face of the sent document with the face of the selfie
-            and the face at the bottom of the government (Serpro). </p>
-          <div class="icon-description">
-            <img src="./icons/chart-up.png" width="20px" height="20px" loading="lazy" />
-            <h3>Digital Marketing</h3>
-          </div>
-          <div class="icon-description">
-            <img src="./icons/wrench.png" loading="lazy" />
-            <h3>Technical Support</h3>
-          </div>
-          <div class="icon-description">
-            <img src="./icons/laptop.png" loading="lazy" />
-            <h3>Website Build</h3>
-          </div>
-          <div class="tech-icons">
-            <img src="./icons/html.png" width="20px" loading="lazy" />
-            <img src="./icons/css.png" width="20px" loading="lazy" />
-            <img src="./icons/js.png" width="20px" loading="lazy" />
-            <img src="./icons/angular.png" width="20px" loading="lazy" />
-            <img src="./icons/node.png" width="20px" loading="lazy" />
-            <img src="./icons/nestjs.png" width="20px" loading="lazy" />
-          </div>
-          <a href="https://wtglocadora.com.br" rel="nooper noreferrer" target="_blank">
-            <span></span>
-            <span></span>
-            <span></span>
-            <span></span>
-            Know More
-          </a>
-        </div>
-      </div>
+      <article class="win win-term" data-title="lucas@archlinux:~" style="--area: term">
+        <header class="win-bar">lucas@archlinux:~</header>
+        <div class="win-body" id="term-body">
+          <p class="cmd"><span class="ps1">lucas@archlinux:~ $</span> neofetch</p>
 
-      <div class="project for-reverse">
-        <div class="project-description">
-          <h2>Natan Assessoria</h2>
-          <p>
-            This project is a page for a client that provides advisory services, in this freelance I used pure HTML, CSS
-            (responsive design) and JS to make the frontend and Nestjs for an email sending API.</p>
-          <div class="icon-description">
-            <img src="./icons/chart-up.png" width="20px" height="20px" loading="lazy" />
-            <h3>Digital Marketing</h3>
+          <div class="fetch">
+            <pre class="fetch-logo" aria-hidden="true">                   -`
+                  .o+`
+                 `ooo/
+                `+oooo:
+               `+oooooo:
+               -+oooooo+:
+             `/:-:++oooo+:
+            `/++++/+++++++:
+           `/++++++++++++++:
+          `/+++ooooooooooooo/`
+         ./ooosssso++osssssso+`
+        .oossssso-````/ossssss+`
+       -osssssso.      :ssssssso.
+      :osssssss/        osssso+++.
+     /ossssssss/        +ssssooo/-
+   `/ossssso+/:-        -:/+osssso+-
+  `+sso+:-`                 `.-/+oso:
+ `++:.                           `-/+/
+ .`                                 `/</pre>
+            <div class="fetch-info">
+              <p class="fetch-title">lucas<span>@</span>archlinux</p>
+              <p class="fetch-rule" aria-hidden="true">---------------</p>
+              <dl>
+                <div><dt>OS</dt><dd>Arch Linux x86_64</dd></div>
+                <div><dt>Role</dt><dd>Senior Full Stack Developer</dd></div>
+                <div><dt>Focus</dt><dd>Code Review &amp; Engineering Quality</dd></div>
+                <div><dt>Host</dt><dd>São Paulo, Brazil (remote)</dd></div>
+                <div><dt>Uptime</dt><dd>7+ years</dd></div>
+                <div><dt>Shell</dt><dd>Python, Node.js, TypeScript</dd></div>
+                <div><dt>DE</dt><dd>React, Next.js, Vue.js, Angular</dd></div>
+                <div><dt>Data</dt><dd>PostgreSQL, MySQL, MongoDB</dd></div>
+                <div><dt>Cloud</dt><dd>AWS (ECS, EKS, S3, RDS), Azure</dd></div>
+                <div><dt>AI</dt><dd>LangChain, LangGraph, RAG</dd></div>
+                <div><dt>Cert</dt><dd>AWS Certified Cloud Practitioner</dd></div>
+                <div><dt>Locale</dt><dd>pt_BR (native), en_US (C1)</dd></div>
+              </dl>
+              <p class="fetch-colors" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></p>
+            </div>
           </div>
 
-          <div class="icon-description">
-            <img src="./icons/laptop.png" loading="lazy" />
-            <h3>Website Build</h3>
+          <div class="term-out" id="term-out" aria-live="polite">
+            <p class="hint">Type <kbd>help</kbd> to see what this terminal can do.</p>
           </div>
-          <div class="tech-icons">
-            <img src="./icons/html.png" width="20px" loading="lazy" />
-            <img src="./icons/css.png" width="20px" loading="lazy" />
-            <img src="./icons/js.png" width="20px" loading="lazy" />
-            <img src="./icons/node.png" width="20px" loading="lazy" />
-            <img src="./icons/nestjs.png" width="20px" loading="lazy" />
-          </div>
-          <a href="https://natanassessoria.com.br" rel="nooper noreferrer" target="_blank">
-            <span></span>
-            <span></span>
-            <span></span>
-            <span></span>
-            Know More
-          </a>
+          <form class="term-form" id="term-form" autocomplete="off">
+            <label class="ps1" for="term-input">lucas@archlinux:~ $</label>
+            <input id="term-input" name="cmd" type="text" spellcheck="false" autocapitalize="off"
+              autocorrect="off" aria-label="Terminal command" />
+          </form>
         </div>
-        <div>
-          <img src="./assessoria.png" loading="lazy" />
-        </div>
-      </div>
-      <div class="project">
-        <div>
-          <img src="./srpurificadores.png" loading="lazy" />
-        </div>
-        <div class="project-description">
-          <h2>S&R Purificadores</h2>
-          <p>
-            This project is a page for a client that sells water purifiers, in this freelance I used HTML, CSS
-            (responsive design) and pure JS to make the frontend and Nodejs for an API for sending emails. </p>
-          <div class="icon-description">
-            <img src="./icons/chart-up.png" width="20px" height="20px" loading="lazy" />
-            <h3>Digital Marketing</h3>
-          </div>
-          <div class="icon-description">
-            <img src="./icons/wrench.png" loading="lazy" />
-            <h3>Technical Support</h3>
-          </div>
-          <div class="icon-description">
-            <img src="./icons/laptop.png" loading="lazy" />
-            <h3>Website Build</h3>
-          </div>
-          <div class="tech-icons">
-            <img src="./icons/html.png" width="20px" loading="lazy" />
-            <img src="./icons/css.png" width="20px" loading="lazy" />
-            <img src="./icons/js.png" width="20px" loading="lazy" />
-            <img src="./icons/node.png" width="20px" loading="lazy" />
-          </div>
-          <a href="https://srpurificadores.com.br" rel="nooper noreferrer" target="_blank">
-            <span></span>
-            <span></span>
-            <span></span>
-            <span></span>
-            Know More
-          </a>
-        </div>
+      </article>
 
-      </div>
-      <div class="project for-reverse">
-        <div class="project-description">
-          <h2>Finder Lanches</h2>
-          <p>Finder Lanches is a personal ecommerce project for a snack bar, it has a fully functional system that
-            connects to payment gateways, connects to a backend made in Nodejs and the frontend was made in Reactjs </p>
-          <div class="icon-description">
-            <img src="./icons/chart-up.png" width="20px" height="20px" loading="lazy" />
-            <h3>Digital Marketing</h3>
-          </div>
-          <div class="icon-description">
-            <img src="./icons/wrench.png" loading="lazy" />
-            <h3>Technical Support</h3>
-          </div>
-          <div class="icon-description">
-            <img src="./icons/laptop.png" loading="lazy" />
-            <h3>Website Build</h3>
-          </div>
-          <div class="tech-icons">
-            <img src="./icons/html.png" width="20px" loading="lazy" />
-            <img src="./icons/css.png" width="20px" loading="lazy" />
-            <img src="./icons/js.png" width="20px" loading="lazy" />
-            <img src="./icons/node.png" width="20px" loading="lazy" />
-            <img src="./icons/react.png" width="20px" loading="lazy" />
-          </div>
-          <a href="https://github.com/The-Livrodjx/finder-lanches" rel="nooper noreferrer" target="_blank">
+      <article class="win" data-title="btop" style="--area: stats">
+        <header class="win-bar">btop</header>
+        <div class="win-body btop">
+          <h2 class="sr-only">Numbers</h2>
+          <fieldset class="panel">
+            <legend><sup>1</sup>uptime</legend>
+            <p class="big">7+ <small>years</small></p>
+            <p class="dim">shipping web applications</p>
+          </fieldset>
+          <fieldset class="panel">
+            <legend><sup>2</sup>review</legend>
+            <p class="big">5–7 <small>PRs / day</small></p>
+            <p class="dim">across frontend and backend</p>
+          </fieldset>
+          <fieldset class="panel panel-wide">
+            <legend><sup>3</sup>accuracy</legend>
+            <p class="meter-row"><span>before</span><span class="meter" style="--v: 20%"></span><b>~20%</b></p>
+            <p class="meter-row is-after"><span>after</span><span class="meter" style="--v: 90%"></span><b>90%+</b></p>
+            <p class="dim">ONR document extraction engine</p>
+          </fieldset>
+          <fieldset class="panel panel-wide">
+            <legend><sup>4</sup>load</legend>
+            <p class="big">10k+ <small>requests / hour</small></p>
+            <p class="dim">banking APIs at Gokei, under Central Bank rules</p>
+          </fieldset>
+        </div>
+      </article>
 
-            <span></span>
-            <span></span>
-            <span></span>
-            <span></span>
-            Know More
-          </a>
+      <article class="win" data-title="about.md" style="--area: about">
+        <header class="win-bar">about.md</header>
+        <div class="win-body prose">
+          <p class="cmd"><span class="ps1">lucas@archlinux:~ $</span> cat about.md</p>
+          <p>I'm a Senior Full Stack Developer with 7+ years building, reviewing and maintaining web
+            applications across global enterprise products, government systems and highly regulated
+            financial environments.</p>
+          <p>Right now I review 5–7 pull requests a day and mentor a cross-functional development and data
+            team on a global AB InBev product. Day to day that means Python, Node.js, React and TypeScript,
+            PostgreSQL modeling and query tuning, and production work on AWS and Azure.</p>
+          <p>I care about coding standards, architectural consistency and Clean Code, and about feedback
+            that is clear, actionable and respectful, the kind that helps developers grow.</p>
         </div>
-        <div>
-          <img src="./finder-lanches.png" loading="lazy" />
-        </div>
-      </div>
-    </div>
+      </article>
+    </section>
 
-    <div class="contact-me" id="contact">
-      <div class="social-icons">
-        <div>
-          <span>lucasoliverbr@gmail.com</span>
-          <img src="./icons/o-email.png" title="Email" />
+    <!-- ───────────── 2 · experience ───────────── -->
+    <section class="ws ws-experience" id="experience" aria-label="Experience">
+      <article class="win" data-title="yazi: ~/experience">
+        <header class="win-bar">yazi: ~/experience</header>
+        <div class="win-body fm" data-tabs>
+          <h2 class="sr-only">Professional experience</h2>
+          <div class="fm-list" role="tablist" aria-label="Companies" aria-orientation="vertical">
+            <button role="tab" data-tab="ab-inbev"><span>ab-inbev/</span><small>2026 – now</small></button>
+            <button role="tab" data-tab="tjce"><span>tjce/</span><small>2025 – now</small></button>
+            <button role="tab" data-tab="madeinweb"><span>madeinweb/</span><small>2024 – 2026</small></button>
+            <button role="tab" data-tab="ztaurus"><span>ztaurus/</span><small>2023 – 2024</small></button>
+            <button role="tab" data-tab="gokei"><span>gokei/</span><small>2023</small></button>
+            <button role="tab" data-tab="mobi"><span>mobi-logistica/</span><small>2022 – 2023</small></button>
+            <button role="tab" data-tab="amazon-fuji"><span>amazon-fuji/</span><small>2022 – 2023</small></button>
+            <button role="tab" data-tab="finger"><span>finger-digital/</span><small>2021 – 2022</small></button>
+            <button role="tab" data-tab="freelance"><span>freelance/</span><small>2019 – now</small></button>
+          </div>
+
+          <div class="fm-preview">
+            <article class="job" data-panel="ab-inbev">
+              <h3>AB InBev <small>via Mouts TI</small></h3>
+              <p class="job-meta">Senior Full Stack Developer · Jun 2026 – Present · Remote, global team</p>
+              <ul>
+                <li>Review an average of 5–7 pull requests per day across frontend and backend codebases,
+                  enforcing code quality, readability, maintainability and architectural consistency.</li>
+                <li>Built from scratch the Supplier Intelligence module of an executive dashboard used by
+                  AB InBev's global leadership for data, contract and supplier decision-making, using React
+                  with TypeScript.</li>
+                <li>Mentor a cross-functional development and data team, providing clear, actionable and
+                  respectful technical feedback.</li>
+                <li>Develop and evolve REST APIs with Python (FastAPI); model, integrate and optimize
+                  PostgreSQL databases for performance.</li>
+                <li>Implement authentication and SSO with Azure AD in Azure cloud environments.</li>
+                <li>Collaborate daily in English with distributed, multicultural teams on a new global
+                  product.</li>
+              </ul>
+            </article>
+
+            <article class="job" data-panel="tjce">
+              <h3>Court of Justice of Ceará <small>TJCE</small></h3>
+              <p class="job-meta">Senior Developer · Mar 2025 – Present</p>
+              <ul>
+                <li>Enforce Code Review and Clean Code best practices as a quality gate before changes
+                  reach production.</li>
+                <li>Maintain intranet systems built with WordPress and develop custom plugins with PHP.</li>
+                <li>Manage version control with GitLab and CI/CD deployments via Docker and Jenkins.</li>
+                <li>Configure secure environments using HashiCorp Vault and SAA, applying security best
+                  practices in a regulated public-sector environment.</li>
+              </ul>
+            </article>
+
+            <article class="job" data-panel="madeinweb">
+              <h3>MadeInWeb</h3>
+              <p class="job-meta">Mid-level Frontend Developer · Nov 2024 – Sep 2026</p>
+              <ul>
+                <li>Built the AI extraction engine for ONR, Brazil's national electronic property registry
+                  operator: a LangChain/LangGraph RAG pipeline that extracts structured fields from scanned
+                  documents, raising accuracy from roughly 20% to above 90%.</li>
+                <li>Implemented it in Python: Tesseract OCR with image pre-processing and text cleaning,
+                  OpenAI embeddings in PostgreSQL (pgvector), hybrid search with metadata filtering, GPT-4o
+                  mini extraction, and output validation with retries.</li>
+                <li>Developed APIs with Django and asynchronous, queue-based jobs that process documents in
+                  the background.</li>
+                <li>Developed and maintained frontend applications with Vue 3 (Composition API) and Pinia
+                  state management.</li>
+                <li>Prototyped, built and deployed applications in Azure environments.</li>
+                <li>Built high-performance, responsive UIs with Tailwind CSS and Radix Vue.</li>
+              </ul>
+            </article>
+
+            <article class="job" data-panel="ztaurus">
+              <h3>ZTaurus Brasil</h3>
+              <p class="job-meta">Full Stack Developer · Sep 2023 – Nov 2024</p>
+              <ul>
+                <li>Developed and managed APIs (microservices) serving large corporate sales and marketing
+                  networks.</li>
+                <li>Designed and deployed dashboards with charts and business insights.</li>
+                <li>Managed PostgreSQL, MySQL and MongoDB databases, including query performance tuning.</li>
+                <li>Improved dashboard API performance with caching, pagination and leaner response
+                  payloads.</li>
+                <li>Led a development team building a Flutter-based parental control app.</li>
+                <li>Deployed and operated applications on AWS (ECS, EKS, S3, RDS, Lambda, CloudWatch) and
+                  Microsoft Azure: wrote the Dockerfiles, ECS task definitions and Kubernetes manifests, and
+                  built and maintained the CI/CD pipeline.</li>
+                <li>Replaced an inbound webhook with an AWS Lambda function, keeping the backend servers
+                  private.</li>
+                <li>Built Python scrapers for sales lead generation, integrated with the Meta API, and
+                  automated marketing tasks.</li>
+              </ul>
+            </article>
+
+            <article class="job" data-panel="gokei">
+              <h3>Gokei Tecnologia</h3>
+              <p class="job-meta">Full Stack Developer · Mar 2023 – Nov 2023</p>
+              <ul>
+                <li>Built financial management pilots for South American banks (PIX, TED) in a large-scale,
+                  highly regulated environment.</li>
+                <li>Maintained and improved multiple APIs (10,000+ banking requests per hour) under Central
+                  Bank of Brazil regulations.</li>
+                <li>Implemented data encryption, data manipulation and JWT-based authentication.</li>
+                <li>Worked with Java, Node.js, PHP, Bash and MongoDB; maintained a legacy credit system for
+                  gaming (E-prepag).</li>
+              </ul>
+            </article>
+
+            <article class="job" data-panel="mobi">
+              <h3>Mobi Logística</h3>
+              <p class="job-meta">Systems Analyst · Nov 2022 – Feb 2023</p>
+              <ul>
+                <li>Maintained a real-time package tracking API built with Node.js.</li>
+                <li>Optimized frontend componentization in React.js and Vue.js.</li>
+                <li>Migrated the company app from Flutter 2 to Flutter 3.</li>
+              </ul>
+            </article>
+
+            <article class="job" data-panel="amazon-fuji">
+              <h3>Amazon Fuji</h3>
+              <p class="job-meta">Full Stack Developer · Jan 2022 – Nov 2023</p>
+              <ul>
+                <li>Integrated NestJS (Node.js) APIs for anti-fraud checks: Face Match, financial validation
+                  and risk scoring.</li>
+                <li>Built two vehicle rental approval dashboards using Angular and Next.js (React).</li>
+                <li>Developed an NFE webhook with cron jobs and OracleDB handling.</li>
+                <li>Designed customer journey and sales funnel; worked across Azure and AWS
+                  environments.</li>
+              </ul>
+            </article>
+
+            <article class="job" data-panel="finger">
+              <h3>Finger Digital</h3>
+              <p class="job-meta">Full Stack Developer · Oct 2021 – Jan 2022</p>
+              <ul>
+                <li>Trained and mentored frontend developers in Angular.</li>
+                <li>Maintained web systems; managed Java servers, queues and cron jobs.</li>
+              </ul>
+            </article>
+
+            <article class="job" data-panel="freelance">
+              <h3>Freelance</h3>
+              <p class="job-meta">Full Stack Developer · Dec 2019 – Present</p>
+              <ul>
+                <li>Delivered custom projects for clients across industries: landing pages, institutional
+                  websites, ERPs and CRMs.</li>
+                <li>Built and maintained CMS platforms; created UIs with React.js.</li>
+                <li>Built chatbots, integrated e-commerce payment features and automated tasks with
+                  Python.</li>
+              </ul>
+            </article>
+          </div>
         </div>
-        <div>
-          <img src="./icons/linkedin.png" title="LinkedIn"
-            onclick="window.open('https://www.linkedin.com/in/lucas-alexandre-0a4162181/')" loading="lazy" />
+      </article>
+    </section>
+
+    <!-- ───────────── 3 · projects (STAR) ───────────── -->
+    <section class="ws ws-projects" id="projects" aria-label="Projects">
+      <article class="win" data-title="tmux: man projects">
+        <header class="win-bar">tmux: man projects</header>
+        <div class="win-body tmux" data-tabs>
+          <h2 class="sr-only">Selected projects</h2>
+          <div class="tmux-panes">
+
+            <article class="man" data-panel="onr-extract">
+              <div class="man-page">
+                <p class="man-head" aria-hidden="true"><span>ONR-EXTRACT(1)</span><span>Projects Manual</span><span>ONR-EXTRACT(1)</span></p>
+                <h3>onr-extract <small>AI extraction engine for Brazil's property registry</small></h3>
+                <dl>
+                  <dt>Situation</dt>
+                  <dd>ONR, Brazil's national electronic property registry operator, needed structured
+                    fields pulled out of scanned documents. Extraction accuracy sat at roughly 20%.</dd>
+                  <dt>Task</dt>
+                  <dd>Build the extraction engine that turns those scans into structured data the
+                    registry can rely on.</dd>
+                  <dt>Action</dt>
+                  <dd>I built a RAG pipeline in Python with LangChain and LangGraph: Tesseract OCR with
+                    image pre-processing and text cleaning, OpenAI embeddings stored in PostgreSQL
+                    (pgvector), hybrid search with metadata filtering, GPT-4o mini for extraction, and
+                    output validation with retries. Django APIs and queue-based jobs process documents in
+                    the background.</dd>
+                  <dt>Result</dt>
+                  <dd>Extraction accuracy rose from roughly 20% to above 90%.</dd>
+                </dl>
+              </div>
+              <aside class="man-side">
+                <p class="man-figure"><strong>20 → 90%</strong><span>extraction accuracy</span></p>
+                <dl>
+                  <dt>where</dt><dd>MadeInWeb, for ONR</dd>
+                  <dt>when</dt><dd>Nov 2024 – Sep 2026</dd>
+                  <dt>stack</dt><dd>Python · LangChain · LangGraph · Tesseract OCR · OpenAI API · pgvector · Django</dd>
+                </dl>
+              </aside>
+            </article>
+
+            <article class="man" data-panel="supplier-intel">
+              <div class="man-page">
+                <p class="man-head" aria-hidden="true"><span>SUPPLIER-INTEL(1)</span><span>Projects Manual</span><span>SUPPLIER-INTEL(1)</span></p>
+                <h3>supplier-intel <small>Supplier Intelligence module for an executive dashboard</small></h3>
+                <dl>
+                  <dt>Situation</dt>
+                  <dd>AB InBev's global leadership uses an executive dashboard for data, contract and
+                    supplier decisions. The Supplier Intelligence module did not exist yet.</dd>
+                  <dt>Task</dt>
+                  <dd>Build that module from scratch on a new global product, working in English with a
+                    distributed, multicultural team.</dd>
+                  <dt>Action</dt>
+                  <dd>I built the module in React with TypeScript, developed the REST APIs behind it with
+                    Python (FastAPI), modeled and tuned the PostgreSQL databases, and integrated SSO with
+                    Azure AD. In parallel I review 5–7 pull requests a day to keep the codebases
+                    consistent.</dd>
+                  <dt>Result</dt>
+                  <dd>Supplier Intelligence shipped as a module of the dashboard AB InBev's global
+                    leadership uses for supplier decision-making.</dd>
+                </dl>
+              </div>
+              <aside class="man-side">
+                <p class="man-figure"><strong>0 → 1</strong><span>module built from scratch</span></p>
+                <dl>
+                  <dt>where</dt><dd>AB InBev, via Mouts TI</dd>
+                  <dt>when</dt><dd>Jun 2026 – Present</dd>
+                  <dt>stack</dt><dd>React · TypeScript · Python · FastAPI · PostgreSQL · Azure AD</dd>
+                </dl>
+              </aside>
+            </article>
+
+            <article class="man" data-panel="private-webhook">
+              <div class="man-page">
+                <p class="man-head" aria-hidden="true"><span>PRIVATE-WEBHOOK(1)</span><span>Projects Manual</span><span>PRIVATE-WEBHOOK(1)</span></p>
+                <h3>private-webhook <small>Taking backend servers off the public internet</small></h3>
+                <dl>
+                  <dt>Situation</dt>
+                  <dd>ZTaurus ran microservice APIs for large corporate sales and marketing networks. One
+                    integration depended on an inbound webhook, so the backend had to accept traffic from
+                    outside.</dd>
+                  <dt>Task</dt>
+                  <dd>Keep receiving those events without exposing the backend servers, and own the path
+                    from code to production.</dd>
+                  <dt>Action</dt>
+                  <dd>I replaced the inbound webhook with an AWS Lambda function. Around it I wrote the
+                    Dockerfiles, ECS task definitions and Kubernetes manifests, and built and maintained
+                    the CI/CD pipeline that deploys to AWS (ECS, EKS, S3, RDS, Lambda, CloudWatch) and
+                    Azure.</dd>
+                  <dt>Result</dt>
+                  <dd>The backend servers stayed private while the integration kept working.</dd>
+                </dl>
+              </div>
+              <aside class="man-side">
+                <p class="man-figure"><strong>0</strong><span>backend servers exposed</span></p>
+                <dl>
+                  <dt>where</dt><dd>ZTaurus Brasil</dd>
+                  <dt>when</dt><dd>Sep 2023 – Nov 2024</dd>
+                  <dt>stack</dt><dd>AWS Lambda · ECS · EKS · Docker · Kubernetes · CI/CD</dd>
+                </dl>
+              </aside>
+            </article>
+
+            <article class="man" data-panel="banking-apis">
+              <div class="man-page">
+                <p class="man-head" aria-hidden="true"><span>BANKING-APIS(1)</span><span>Projects Manual</span><span>BANKING-APIS(1)</span></p>
+                <h3>banking-apis <small>PIX and TED pilots for South American banks</small></h3>
+                <dl>
+                  <dt>Situation</dt>
+                  <dd>Gokei served South American banks in a large-scale environment regulated by the
+                    Central Bank of Brazil, with APIs handling more than 10,000 banking requests per
+                    hour.</dd>
+                  <dt>Task</dt>
+                  <dd>Build financial management pilots on PIX and TED, and maintain and improve the
+                    existing APIs without stepping outside the regulations.</dd>
+                  <dt>Action</dt>
+                  <dd>I implemented data encryption, data manipulation and JWT-based authentication,
+                    working across Java, Node.js, PHP, Bash and MongoDB. I also maintained E-prepag, a
+                    legacy credit system for gaming.</dd>
+                  <dt>Result</dt>
+                  <dd>The pilots were delivered and the APIs kept serving 10,000+ requests per hour under
+                    Central Bank rules.</dd>
+                </dl>
+              </div>
+              <aside class="man-side">
+                <p class="man-figure"><strong>10k+</strong><span>banking requests per hour</span></p>
+                <dl>
+                  <dt>where</dt><dd>Gokei Tecnologia</dd>
+                  <dt>when</dt><dd>Mar 2023 – Nov 2023</dd>
+                  <dt>stack</dt><dd>Java · Node.js · PHP · Bash · MongoDB · JWT</dd>
+                </dl>
+              </aside>
+            </article>
+
+            <article class="man" data-panel="antifraud">
+              <div class="man-page">
+                <p class="man-head" aria-hidden="true"><span>ANTIFRAUD(1)</span><span>Projects Manual</span><span>ANTIFRAUD(1)</span></p>
+                <h3>antifraud <small>Identity checks for vehicle rental approval</small></h3>
+                <dl>
+                  <dt>Situation</dt>
+                  <dd>A vehicle rental platform needed to approve customers online, which meant confirming
+                    that each applicant was who they claimed to be before handing over a car.</dd>
+                  <dt>Task</dt>
+                  <dd>Build the customer journey and the tooling the approval team works in.</dd>
+                  <dt>Action</dt>
+                  <dd>I integrated NestJS APIs for the anti-fraud checks: Face Match comparing the
+                    document photo with a selfie, financial validation and risk scoring. I built two
+                    rental approval dashboards in Angular and Next.js, plus an NFE webhook with cron jobs
+                    and OracleDB handling.</dd>
+                  <dt>Result</dt>
+                  <dd>Rental requests went through automated identity, financial and risk checks before
+                    reaching the approval dashboards.</dd>
+                </dl>
+              </div>
+              <aside class="man-side">
+                <p class="man-figure"><strong>3</strong><span>checks per applicant: face, financial, risk</span></p>
+                <dl>
+                  <dt>where</dt><dd>Amazon Fuji</dd>
+                  <dt>when</dt><dd>Jan 2022 – Nov 2023</dd>
+                  <dt>stack</dt><dd>NestJS · Node.js · Angular · Next.js · OracleDB · Azure · AWS</dd>
+                </dl>
+              </aside>
+            </article>
+          </div>
+
+          <div class="tmux-status" role="tablist" aria-label="Projects">
+            <span class="tmux-session" aria-hidden="true">[projects]</span>
+            <button role="tab" data-tab="onr-extract">0:onr-extract</button>
+            <button role="tab" data-tab="supplier-intel">1:supplier-intel</button>
+            <button role="tab" data-tab="private-webhook">2:private-webhook</button>
+            <button role="tab" data-tab="banking-apis">3:banking-apis</button>
+            <button role="tab" data-tab="antifraud">4:antifraud</button>
+          </div>
         </div>
-        <div>
-          <img src="./icons/cv.png" title="Curriculum" onclick="downloadCV()" loading="lazy" />
+      </article>
+    </section>
+
+    <!-- ───────────── 4 · skills ───────────── -->
+    <section class="ws ws-skills" id="skills" aria-label="Skills">
+      <article class="win" data-title="pacman -Qg" style="--area: pkgs">
+        <header class="win-bar">pacman -Qg</header>
+        <div class="win-body">
+          <h2 class="sr-only">Core skills</h2>
+          <p class="cmd"><span class="ps1">lucas@archlinux:~ $</span> pacman -Qg</p>
+          <dl class="pkgs">
+            <div><dt>code-quality</dt>
+              <dd><span>pull request review</span><span>code review workflows</span><span>coding guidelines</span><span>review checklists</span><span>Clean Code</span><span>mentoring</span></dd>
+            </div>
+            <div><dt>backend</dt>
+              <dd><span>Node.js</span><span>NestJS</span><span>TypeScript</span><span>JavaScript</span><span>Python</span><span>FastAPI</span><span>Django</span><span>Java</span><span>Spring Boot</span><span>PHP</span><span>Laravel</span><span>C#</span><span>Go</span><span>Bash</span><span>REST APIs</span><span>microservices</span></dd>
+            </div>
+            <div><dt>ai-llm</dt>
+              <dd><span>LangChain</span><span>LangGraph</span><span>RAG pipelines</span><span>OpenAI API</span><span>pgvector</span><span>Tesseract OCR</span></dd>
+            </div>
+            <div><dt>frontend</dt>
+              <dd><span>React</span><span>Next.js</span><span>TypeScript</span><span>Vue.js</span><span>Angular</span><span>Tailwind CSS</span><span>Radix</span><span>HTML</span><span>CSS/Sass</span><span>Bootstrap</span></dd>
+            </div>
+            <div><dt>databases</dt>
+              <dd><span>PostgreSQL</span><span>MySQL</span><span>SQL Server</span><span>Oracle</span><span>MongoDB</span><span>query optimization</span></dd>
+            </div>
+            <div><dt>cloud-devops</dt>
+              <dd><span>AWS ECS</span><span>EKS</span><span>S3</span><span>RDS</span><span>Lambda</span><span>CloudWatch</span><span>Azure</span><span>Docker</span><span>Kubernetes</span><span>Jenkins</span><span>GitLab CI/CD</span><span>HashiCorp Vault</span></dd>
+            </div>
+            <div><dt>security</dt>
+              <dd><span>Azure AD (SSO)</span><span>JWT</span><span>data encryption</span><span>secure environment configuration</span></dd>
+            </div>
+            <div><dt>workflow</dt>
+              <dd><span>Scrum</span><span>Kanban</span><span>AI-assisted development (Claude)</span></dd>
+            </div>
+          </dl>
         </div>
-        <div>
-          <img src="./icons/github.png" title="Github" onclick="window.open('https://github.com/The-Livrodjx')"
-            loading="lazy" />
+      </article>
+
+      <article class="win" data-title="~/certs" style="--area: certs">
+        <header class="win-bar">~/certs</header>
+        <div class="win-body">
+          <h2 class="sr-only">Certifications and courses</h2>
+          <p class="cmd"><span class="ps1">lucas@archlinux:~ $</span> ls -1 certs/</p>
+          <ul class="ls">
+            <li class="is-key">AWS Certified Cloud Practitioner (CLF-C02)</li>
+            <li>JavaScript &amp; TypeScript, Beginner to Advanced</li>
+            <li>Docker for Developers (Docker Swarm &amp; Kubernetes)</li>
+            <li>React.js Ninja</li>
+            <li>Vue.js Ninja</li>
+            <li>Node.js Training</li>
+            <li>MySQL from Zero to Professional</li>
+            <li>Agile Management with Scrum</li>
+            <li>Complete Modern Web Development with JavaScript</li>
+          </ul>
         </div>
-      </div>
-      <div>
-        <span>Made with <i class="fa fa-heart" style="color: red; margin: 2rem 0;"></i> by Livrodjx</span>
-      </div>
-    </div>
+      </article>
+
+      <article class="win" data-title="education &amp; locale" style="--area: edu">
+        <header class="win-bar">education &amp; locale</header>
+        <div class="win-body">
+          <h2 class="sr-only">Education and languages</h2>
+          <p class="cmd"><span class="ps1">lucas@archlinux:~ $</span> cat education.txt</p>
+          <p class="out">Bachelor's Degree in Systems Analysis and Development<br />
+            <span class="dim">UNIP (Universidade Paulista), 2019–2021</span></p>
+          <p class="cmd"><span class="ps1">lucas@archlinux:~ $</span> locale</p>
+          <p class="out">pt_BR.UTF-8 <span class="dim"># Portuguese, native</span><br />
+            en_US.UTF-8 <span class="dim"># English, fluent (C1), daily use with global teams</span></p>
+        </div>
+      </article>
+    </section>
+
+    <!-- ───────────── 5 · contact ───────────── -->
+    <section class="ws ws-contact" id="contact" aria-label="Contact">
+      <article class="win win-float" data-title="contact.txt">
+        <header class="win-bar">contact.txt</header>
+        <div class="win-body">
+          <h2 class="sr-only">Contact</h2>
+          <p class="cmd"><span class="ps1">lucas@archlinux:~ $</span> cat contact.txt</p>
+          <dl class="contact">
+            <div><dt>email</dt><dd><a href="mailto:lucasoliverbr@gmail.com">lucasoliverbr@gmail.com</a></dd></div>
+            <div><dt>linkedin</dt><dd><a href="https://www.linkedin.com/in/lucas-alexandre-0a4162181/" target="_blank" rel="noopener noreferrer">linkedin.com/in/lucas-alexandre-0a4162181</a></dd></div>
+            <div><dt>github</dt><dd><a href="https://github.com/The-Livrodjx" target="_blank" rel="noopener noreferrer">github.com/The-Livrodjx</a></dd></div>
+            <div><dt>based in</dt><dd>São Paulo, Brazil · remote</dd></div>
+          </dl>
+          <p class="cmd"><span class="ps1">lucas@archlinux:~ $</span> curl -O resume.pdf</p>
+          <p><a class="btn" href="/resume-lucas-alexandre.pdf" download>Download resume (PDF)</a></p>
+        </div>
+      </article>
+    </section>
   </main>
-  <script src="https://kit.fontawesome.com/a076d05399.js"></script>
-  <script src="//cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-  <script type="module" src="./js/header.js"></script>
-  <script type="module" src="./js/effects.js"></script>
-  <script type="module" src="./js/main.js"></script>
-  <script>
-    addEventListener('DOMContentLoaded', () => {
 
-      if (window.innerWidth < 600) {
-        particlesJS.load('particles-js', 'mobile-particles.json', () => {
-          console.log('particles for mobiles loaded');
-        });
-      } else {
-        particlesJS.load('particles-js', 'particles.json', () => {
-          console.log('particles.json loaded...')
-        })
-      }
-    });
 
-    function handleScrollTo(event, elementId) {
-      event.preventDefault();
-      document.getElementById(`${elementId}`).scrollIntoView({ behavior: 'smooth' });
-    }
+  <dialog class="rofi" id="rofi" aria-label="Launcher">
+    <div class="rofi-box">
+      <label class="rofi-search">
+        <span aria-hidden="true">run</span>
+        <input id="rofi-input" type="text" placeholder="workspaces, projects, themes…" autocomplete="off"
+          spellcheck="false" aria-label="Search" aria-controls="rofi-list" />
+      </label>
+      <ul id="rofi-list" role="listbox" aria-label="Results"></ul>
+      <p class="rofi-foot"><kbd>↑</kbd><kbd>↓</kbd> navigate <kbd>Enter</kbd> open <kbd>Esc</kbd> close</p>
+    </div>
+  </dialog>
 
-    function downloadCV() {
-      let a = document.createElement('a');
-      a.href = "./Curriculum Lucas Alexandre.pdf";
-      a.download = "Curriculum Lucas Alexandre";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-    }
-  </script>
+  <script type="module" src="/js/main.js"></script>
 </body>
 
 </html>
